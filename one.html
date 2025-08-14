@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Student Table</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f9fa;
+    }
+    h1{
+        background-color: #4CAF50;
+        text-align: center;
+        color:white;
+        padding: 3%;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.6;
+    }
+    table {
+      border: 1px solid #ddd;
+      border-collapse: collapse;
+      padding: 8px;
+      text-align: left;
+      margin-top: 15px;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    tr:hover {
+      background-color: lightgray;
+    }
+    .actions
+    {
+        color: black;
+        border:5px solid #4CAF50;
+    }
+  </style>
+</head>
+<body>
+    <h1>STUDENT MANAGEMENT ASSESSMENT</h1>
+<div class="actions">
+    <h2>ACTIONS</h2>
+  <button onclick="changeBackground()">Change Background</button>
+  <button onclick="hsTable()">Hide/Show Table</button>
+  <button onclick="showAbove20()">Show Age > 20</button>
+  <button onclick="resetTable()">Reset</button>
+  <button onclick="name()">Sort By Name</button>
+</div>
+
+  <div id="table-container"></div>
+
+  <script>
+    const students = [
+      { name: "Amit Sharma", age: 19, course: "B.Tech" },
+      { name: "Priya Verma", age: 22, course: "MCA" },
+      { name: "Rohit Gupta", age: 20, course: "BCA" },
+      { name: "Neha Singh", age: 23, course: "B.Sc" },
+      { name: "Karan Patel", age: 18, course: "B.Com" }
+    ];
+
+    let isLightGray = true;
+    let isTableVisible = true;
+
+    function renderTable(data) {
+      const container = document.getElementById("table-container");
+      container.innerHTML = "";
+
+      const table = document.createElement("table");
+
+      const headerRow = document.createElement("tr");
+      ["Name", "Age", "Course"].forEach(text => {
+        const th = document.createElement("th");
+        th.textContent = text;
+        headerRow.appendChild(th);
+      });
+      table.appendChild(headerRow);
+
+      data.forEach(student => {
+        const row = document.createElement("tr");
+        Object.values(student).forEach(value => {
+          const td = document.createElement("td");
+          td.textContent = value;
+          row.appendChild(td);
+        });
+        table.appendChild(row);
+      });
+
+      container.appendChild(table);
+    }
+
+    function changeBackground() {
+      document.body.style.backgroundColor = isLightGray ? "#e0f7fa" : "#f8f9fa";
+      isLightGray = !isLightGray;
+    }
+
+    function hsTable() {
+      const container = document.getElementById("table-container");
+      isTableVisible = !isTableVisible;
+      container.style.display = isTableVisible ? "block" : "none";
+    }
+
+    function showAbove20() {
+      const filtered = students.filter(s => s.age > 20);
+      renderTable(filtered);
+    }
+
+    function resetTable() {
+      renderTable(students);
+    }
+    function name(){
+        currentData.sort((a,b)=> a.name.localCompare(b.name));
+        renderTable(students);
+    }
+
+
+    renderTable(students);
+  </script>
+
+</body>
+</html>
